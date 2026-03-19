@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="widgets_data.js"></script>
+    <script src="shipping_data.js"></script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico">
+
+    <!-- MDUI v2 -->
+    <link rel="stylesheet" href="https://unpkg.com/mdui@2/mdui.css">
+    <script src="https://unpkg.com/mdui@2/mdui.global.js"></script>
+
+    <title>My Widget Store: Order Summary</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--mdui-color-surface-container-lowest, #f8f5ff);
+      }
+
+      mdui-layout {
+        min-height: 100vh;
+      }
+
+      .page-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+
+      .confirmation-card,
+      .summary-card,
+      .shipping-card {
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+
+      .confirmation-card {
+        background: var(--summary-confirmation-bg, linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%));
+        text-align: center;
+        padding: 32px 24px;
+      }
+
+      .order-title {
+        margin: 0 0 8px;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--mdui-color-on-surface, #1c1b1f);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .thank-you-text {
+        margin: 0;
+        font-size: 1rem;
+        color: var(--mdui-color-on-surface-variant, #49454f);
+        line-height: 1.5;
+      }
+
+      .section-title {
+        margin: 0 0 20px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--mdui-color-on-surface, #1c1b1f);
+      }
+
+      .summary-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+
+      .summary-table th {
+        text-align: left;
+        padding: 12px 16px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        color: var(--mdui-color-on-surface-variant, #49454f);
+        border-bottom: 1px solid var(--mdui-color-outline-variant, #cac4d0);
+      }
+
+      .summary-table td {
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        color: var(--mdui-color-on-surface, #1c1b1f);
+        border-bottom: 1px solid var(--mdui-color-surface-container-highest, #e6e0e9);
+      }
+
+      .summary-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .summary-table tr:last-child {
+        font-weight: 600;
+        font-size: 1.05rem;
+      }
+
+      .summary-table tr:last-child td {
+        padding-top: 16px;
+        border-top: 2px solid var(--mdui-color-outline, #79747e);
+      }
+
+      .shipping-row td {
+        font-style: italic;
+        color: var(--mdui-color-on-surface-variant, #49454f);
+      }
+
+      .info-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .info-icon {
+        color: var(--mdui-color-primary, #6750a4);
+        font-size: 1.3rem;
+        margin-top: 2px;
+      }
+
+      .info-content {
+        flex: 1;
+      }
+
+      .info-label {
+        font-size: 0.875rem;
+        color: var(--mdui-color-on-surface-variant, #49454f);
+        margin: 0 0 4px;
+        font-weight: 500;
+      }
+
+      .info-value {
+        font-size: 1rem;
+        color: var(--mdui-color-on-surface, #1c1b1f);
+        margin: 0;
+      }
+
+      #arrival_date {
+        font-weight: 600;
+        color: var(--mdui-color-primary, #6750a4);
+      }
+    </style>
+  </head>
+
+  <body onload="loadSummaryPage()">
+    <mdui-layout>
+      <mdui-top-app-bar scroll-behavior="elevate">
+        <mdui-top-app-bar-title>My Widget Store</mdui-top-app-bar-title>
+        <div style="flex-grow: 1;"></div>
+        <mdui-button variant="text" onclick="toggleTheme()">Dark Mode</mdui-button>
+      </mdui-top-app-bar>
+
+      <mdui-layout-main>
+        <div class="page-content">
+          <mdui-card class="confirmation-card">
+            <h1 class="order-title">
+              <span>✅</span>
+              <span>Order in!</span>
+            </h1>
+            <p class="thank-you-text">
+              Thanks for shopping at My Widget Store. Your business is greatly appreciated!
+            </p>
+          </mdui-card>
+
+          <mdui-card class="summary-card">
+            <h2 class="section-title">Order Summary</h2>
+            <table class="summary-table">
+              <tr>
+                <th>Product</th>
+                <th>Color</th>
+                <th>Unit Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+              </tr>
+              <tr>
+                <td>Toy Boat</td>
+                <td id="toyboat_color"></td>
+                <td>$15.99</td>
+                <td id="toyboat_quantity">???</td>
+                <td id="toyboat_subtotal">???</td>
+              </tr>
+              <tr>
+                <td>Paper Plane</td>
+                <td id="paperplane_color"></td>
+                <td>$8.52</td>
+                <td id="paperplane_quantity">???</td>
+                <td id="paperplane_subtotal">???</td>
+              </tr>
+              <tr>
+                <td>Stuffed Animal</td>
+                <td id="stuffedanimal_color"></td>
+                <td>$9.13</td>
+                <td id="stuffedanimal_quantity">???</td>
+                <td id="stuffedanimal_subtotal">???</td>
+              </tr>
+              <tr>
+                <td>Train Car</td>
+                <td id="traincar_color"></td>
+                <td>$25.00</td>
+                <td id="traincar_quantity">???</td>
+                <td id="traincar_subtotal">???</td>
+              </tr>
+              <tr class="shipping-row">
+                <td>Shipping (<span id="shipping_speed"></span>)</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td id="shipping_subtotal">???</td>
+              </tr>
+              <tr>
+                <td>Total</td>
+                <td></td>
+                <td></td>
+                <td id="total_quantity">???</td>
+                <td id="total_cost">???</td>
+              </tr>
+            </table>
+          </mdui-card>
+
+          <mdui-card class="shipping-card">
+            <h2 class="section-title">Shipping Details</h2>
+
+            <div class="info-row">
+              <span class="info-icon">📍</span>
+              <div class="info-content">
+                <p class="info-label">Shipping to:</p>
+                <p class="info-value">
+                  <span id="address"></span> <span id="city"></span>, <span id="state"></span> <span id="zip"></span>
+                </p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon">📅</span>
+              <div class="info-content">
+                <p class="info-label">Estimated arrival:</p>
+                <p class="info-value">
+                  <span id="arrival_date">TBD</span>
+                </p>
+              </div>
+            </div>
+          </mdui-card>
+        </div>
+      </mdui-layout-main>
+    </mdui-layout>
+  </body>
+</html>

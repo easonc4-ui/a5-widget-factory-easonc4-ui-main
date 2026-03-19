@@ -1,0 +1,401 @@
+INF133 Assignment 5 - Prompt Log
+Generated: 3/17/2026, 4:15:57 PM
+Total Prompts: 8
+
+================================================================================
+
+
+PROMPT #8
+Time: 3/15/2026, 6:00:53 PM
+Model: Claude Opus 4.1
+
+Please update my script.js for my INF 133 assignment.
+
+I already have light.css and dark.css, and I need to implement dark mode theme switching.
+
+Requirements:
+- only fill in toggleTheme() and loadTheme()
+- use localStorage to save the user's theme choice
+- support switching between light mode and dark mode
+- apply the saved theme when the page loads
+- keep the rest of my script.js unchanged
+- keep it simple and beginner-friendly
+- return the full updated script.js
+
+Important:
+- my pages already use body onload functions like loadOrderPage(), loadShippingPage(), and loadSummaryPage()
+- the theme system should work across all pages
+
+
+Response Summary:
+Updated script.js to implement theme toggle and load saved theme across all pages using localStorage.
+
+================================================================================
+
+PROMPT #7
+Time: 3/15/2026, 5:51:22 PM
+Model: Claude Opus 4.1
+
+:root {
+  --bg-primary: #121212;
+  --bg-secondary: #1e1e1e;
+  --bg-tertiary: #2a2a2a;
+
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-muted: #808080;
+
+  --accent: #9575ff;
+  --accent-hover: #b388ff;
+  --accent-light: #d1c4ff;
+  --accent-secondary: #26d9c4;
+  --accent-tertiary: #ff8a80;
+
+  --border: #333333;
+  --border-hover: #4d4d4d;
+  --divider: #262626;
+
+  --shadow: rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+
+  --success: #66bb6a;
+  --warning: #ffa726;
+  --error: #ef5350;
+  --info: #42a5f5;
+
+  --focus-ring: rgba(149, 117, 255, 0.4);
+  --hover-overlay: rgba(149, 117, 255, 0.08);
+  --pressed-overlay: rgba(149, 117, 255, 0.12);
+
+  --card-bg: #1e1e1e;
+  --input-bg: #2a2a2a;
+  --button-bg: #9575ff;
+  --button-text: #121212;
+
+  --price-color: #ff8a80;
+  --rating-color: #ffa726;
+  --product-title: #b388ff;
+
+  --appbar-bg: #1a1a1a;
+  --appbar-text: #ffffff;
+
+  --table-header-bg: #2a2a2a;
+  --table-header-text: #ffffff;
+  --table-row-hover: #262626;
+  --table-border: #333333;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+mdui-layout {
+  background-color: var(--bg-primary);
+}
+
+mdui-card {
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+mdui-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+mdui-top-app-bar {
+  background-color: var(--appbar-bg) !important;
+  color: var(--appbar-text) !important;
+  border-bottom: 1px solid var(--border);
+}
+
+mdui-button[variant="filled"] {
+  background-color: var(--button-bg) !important;
+  color: var(--button-text) !important;
+}
+
+mdui-button[variant="filled"]:hover {
+  background-color: var(--accent-hover) !important;
+}
+
+mdui-text-field {
+  --mdui-comp-text-field-outlined-idle-outline-color: var(--border);
+  --mdui-comp-text-field-outlined-focus-outline-color: var(--accent);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+select,
+textarea {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+table {
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+thead {
+  background-color: var(--table-header-bg);
+  color: var(--table-header-text);
+}
+
+td {
+  color: var(--text-primary);
+  border-bottom-color: var(--table-border);
+}
+
+tr:hover {
+  background-color: var(--table-row-hover);
+}
+
+a {
+  color: var(--accent);
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+a:visited {
+  color: var(--accent-light);
+}
+
+.name {
+  color: var(--product-title);
+}
+
+.price {
+  color: var(--price-color);
+}
+
+.rating {
+  color: var(--rating-color);
+}
+
+.widget {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+.widget:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(149, 117, 255, 0.2);
+}
+
+.attribution {
+  color: var(--text-muted);
+  border-top-color: var(--border);
+}
+
+.attribution a {
+  color: var(--accent);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+code,
+pre {
+  background-color: var(--bg-tertiary);
+  color: var(--accent-light);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+Response Summary:
+Updated dark.css with dark theme variables that match my custom color system and keep the page readable in dark mode.
+
+================================================================================
+
+PROMPT #6
+Time: 3/15/2026, 5:39:15 PM
+Model: Claude Opus 4.1
+
+Please rewrite my dark.css for my INF 133 assignment.
+
+I already created a custom style guide in style.css and a matching light.css. Now I need a dark theme file.
+
+Requirements:
+- define dark theme CSS variables in :root
+- match the same purple, teal, and coral style guide
+- keep the text readable and accessible in dark mode
+- include variables for background, surfaces, text, accent, border, and shadow
+- make sure cards, app bar, and interactive elements still look clear
+- keep it simple and beginner-friendly
+- return the full updated dark.css
+
+Response Summary:
+Updated dark.css with dark theme variables that match my custom color system and keep the page readable in dark mode.
+
+================================================================================
+
+PROMPT #5
+Time: 3/15/2026, 5:28:06 PM
+Model: Claude Opus 4.1
+
+Please rewrite my light.css for my INF 133 assignment.
+
+I already created a custom style guide in style.css with purple, teal, coral, and neutral colors. Now I need a light theme file.
+
+Requirements:
+- define light theme CSS variables in :root
+- match the style guide from style.css
+- keep the colors readable and accessible
+- include variables for background, surfaces, text, accent, border, and shadow
+- keep it simple and beginner-friendly
+- return the full updated light.css
+
+Response Summary:
+Updated light.css with light theme variables that match my custom color system and keep the page readable.
+
+================================================================================
+
+PROMPT #4
+Time: 3/15/2026, 4:59:51 PM
+Model: Claude Opus 4.1
+
+Please rewrite my style.css for Part 2 of my INF 133 assignment.
+
+I already updated my HTML pages to use MDUI Material Design. Now I need a custom style guide on top of that.
+
+Requirements:
+- define a color system using CSS variables in :root
+- include at least 5 colors with clear roles such as primary, secondary, background, surface, text, and accent
+- use the variables throughout the stylesheet instead of repeating hardcoded colors
+- create a typography system with a Google Font import
+- define a clear visual hierarchy for h1, h2, h3, body text, labels, and buttons
+- keep the style clean, playful, and readable
+- include shared styling for body, headings, paragraphs, buttons, inputs, images, price text, rating text, and product names
+- keep it beginner-friendly
+- return the full updated style.css
+
+Response Summary:
+Updated style.css with CSS color variables, custom typography, shared styling, and a clearer design system for all pages.
+
+================================================================================
+
+PROMPT #3
+Time: 3/15/2026, 4:46:29 PM
+Model: Claude Opus 4.1
+
+Please update my summary.html to use MDUI Material Design.
+
+Keep:
+- body onload="loadSummaryPage()"
+- all current summary IDs exactly the same
+- all current summary content and functionality
+
+Add:
+- a top app bar matching my other pages
+- a cleaner Material-style layout
+- a card for the thank-you / order confirmation section
+- a Material-style summary section using either a table or cards
+- clear sections for shipping address and arrival date
+
+Important:
+- do not remove or rename any IDs
+- keep the page beginner-friendly
+- return the full updated summary.html
+
+Response Summary:
+Updated summary.html with MDUI layout, confirmation section, and cleaner summary display while preserving all original summary IDs.
+
+================================================================================
+
+PROMPT #2
+Time: 3/15/2026, 4:43:22 PM
+Model: Claude Opus 4.1
+
+Please update my shipping.html to use MDUI Material Design.
+
+Keep:
+- body onload="loadShippingPage()"
+- input IDs: address, city, state, zip
+- select ID: shipping_speed
+- loading div ID: loading_progress
+- Place Order button function onclick="gotoSummaryPage()"
+
+Add:
+- a top app bar or simple page header matching index.html
+- a clean card or form layout
+- better text fields for address inputs
+- a nicer shipping speed select
+- a better Place Order button
+
+Return the full updated shipping.html.
+
+Response Summary:
+Updated shipping.html with MDUI cards, form fields, shipping select, and a better Place Order button. Used Anthropic Claude Sonnet 4.6 in ZotGPT.
+
+================================================================================
+
+PROMPT #1
+Time: 3/15/2026, 4:43:09 PM
+Model: Claude Opus 4.1
+
+Please update my index.html to use MDUI Material Design.
+
+Keep:
+- body onload="loadOrderPage()"
+- all current widget names and images
+- the same quantity input IDs
+- the same color input IDs
+- checkout button function onclick="gotoShippingPage()"
+- attribution paragraphs
+
+Add:
+- top app bar
+- card layout for each widget
+- cleaner button and input styling
+- responsive grid
+
+Return the full updated index.html.
+
+Response Summary:
+Updated index.html with MDUI cards, product grid, better inputs, and a nicer checkout button. Used Anthropic Claude Sonnet 4.6 in ZotGPT.
+
+================================================================================

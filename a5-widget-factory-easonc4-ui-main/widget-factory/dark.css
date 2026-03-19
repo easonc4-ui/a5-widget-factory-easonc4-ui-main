@@ -1,0 +1,225 @@
+/* TODO: Fill in dark theme color variables with colors of your choice */
+:root {
+  --bg-primary: #121212;
+  --bg-secondary: #1e1e1e;
+  --bg-tertiary: #2a2a2a;
+
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-muted: #808080;
+
+  --accent: #9575ff;
+  --accent-hover: #b388ff;
+  --accent-light: #d1c4ff;
+  --accent-secondary: #26d9c4;
+  --accent-tertiary: #ff8a80;
+
+  --border: #333333;
+  --border-hover: #4d4d4d;
+  --divider: #262626;
+
+  --shadow: rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+
+  --success: #66bb6a;
+  --warning: #ffa726;
+  --error: #ef5350;
+  --info: #42a5f5;
+
+  --focus-ring: rgba(149, 117, 255, 0.4);
+  --hover-overlay: rgba(149, 117, 255, 0.08);
+  --pressed-overlay: rgba(149, 117, 255, 0.12);
+
+  --card-bg: #1e1e1e;
+  --input-bg: #2a2a2a;
+  --button-bg: #9575ff;
+  --button-text: #121212;
+
+  --price-color: #ff8a80;
+  --rating-color: #ffa726;
+  --product-title: #b388ff;
+
+  --appbar-bg: #1a1a1a;
+  --appbar-text: #ffffff;
+
+  --table-header-bg: #2a2a2a;
+  --table-header-text: #ffffff;
+  --table-row-hover: #262626;
+  --table-border: #333333;
+  --summary-confirmation-bg: linear-gradient(135deg, #1f3b2d 0%, #2e5a43 100%);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+mdui-layout {
+  background-color: var(--bg-primary);
+}
+
+mdui-card {
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+mdui-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+mdui-top-app-bar {
+  background-color: var(--appbar-bg) !important;
+  color: var(--appbar-text) !important;
+  border-bottom: 1px solid var(--border);
+}
+
+mdui-button[variant="filled"] {
+  background-color: var(--button-bg) !important;
+  color: var(--button-text) !important;
+}
+
+mdui-button[variant="filled"]:hover {
+  background-color: var(--accent-hover) !important;
+}
+
+mdui-text-field {
+  --mdui-comp-text-field-outlined-idle-outline-color: var(--border);
+  --mdui-comp-text-field-outlined-focus-outline-color: var(--accent);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+select,
+textarea {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+table {
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+thead {
+  background-color: var(--table-header-bg);
+  color: var(--table-header-text);
+}
+
+td {
+  color: var(--text-primary);
+  border-bottom-color: var(--table-border);
+}
+
+tr:hover {
+  background-color: var(--table-row-hover);
+}
+
+a {
+  color: var(--accent);
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+a:visited {
+  color: var(--accent-light);
+}
+
+.name {
+  color: var(--product-title);
+}
+
+.price {
+  color: var(--price-color);
+}
+
+.rating {
+  color: var(--rating-color);
+}
+
+.widget {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+.widget:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(149, 117, 255, 0.2);
+}
+
+.attribution {
+  color: var(--text-muted);
+  border-top-color: var(--border);
+}
+
+.attribution a {
+  color: var(--accent);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+code,
+pre {
+  background-color: var(--bg-tertiary);
+  color: var(--accent-light);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+mdui-top-app-bar {
+  background-color: var(--appbar-bg) !important;
+  color: var(--appbar-text) !important;
+  border-bottom: 1px solid var(--border);
+}
+
+mdui-top-app-bar-title {
+  color: var(--appbar-text) !important;
+}
+
+mdui-button[variant="text"] {
+  color: var(--appbar-text) !important;
+}

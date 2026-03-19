@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="widgets_data.js"></script>
+    <script src="shipping_data.js"></script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico">
+
+    <!-- MDUI v2 -->
+    <link rel="stylesheet" href="https://unpkg.com/mdui@2/mdui.css">
+    <script src="https://unpkg.com/mdui@2/mdui.global.js"></script>
+
+    <title>My Widget Store: Shipping</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--mdui-color-surface-container-lowest, #f8f5ff);
+      }
+
+      mdui-layout {
+        min-height: 100vh;
+      }
+
+      .page-content {
+        max-width: 620px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+
+      .form-card {
+        border-radius: 16px;
+        padding: 28px 24px;
+        margin-bottom: 24px;
+      }
+
+      .section-title {
+        margin: 0 0 20px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--mdui-color-on-surface, #1c1b1f);
+        font-family: Roboto, sans-serif;
+      }
+
+      .address-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 16px;
+      }
+
+      .full-width {
+        grid-column: 1 / -1;
+      }
+
+      mdui-text-field,
+      mdui-select {
+        width: 100%;
+      }
+
+      .action-container {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 4px;
+      }
+
+      #loading_progress {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 0 8px;
+      }
+
+      #loading_progress[hidden] {
+        display: none !important;
+      }
+
+      .loading-text {
+        font-size: 0.9rem;
+        color: var(--mdui-color-on-surface-variant, #49454f);
+        font-family: Roboto, sans-serif;
+      }
+
+      @media (max-width: 768px) {
+        .address-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body onload="loadShippingPage()">
+    <mdui-layout>
+      <mdui-top-app-bar scroll-behavior="elevate">
+        <mdui-top-app-bar-title>My Widget Store</mdui-top-app-bar-title>
+        <div style="flex-grow: 1;"></div>
+        <mdui-button variant="text" onclick="toggleTheme()">Dark Mode</mdui-button>
+      </mdui-top-app-bar>
+
+      <mdui-layout-main>
+        <div class="page-content">
+          <mdui-card class="form-card">
+            <h2 class="section-title">Shipping Address</h2>
+            <div class="address-grid">
+              <mdui-text-field
+                class="full-width"
+                id="address"
+                name="address"
+                label="Address"
+                placeholder="123 Main St"
+                variant="outlined"
+              ></mdui-text-field>
+
+              <mdui-text-field
+                id="city"
+                name="city"
+                label="City"
+                placeholder="Los Angeles"
+                variant="outlined"
+              ></mdui-text-field>
+
+              <mdui-text-field
+                id="state"
+                name="state"
+                label="State"
+                placeholder="CA"
+                variant="outlined"
+              ></mdui-text-field>
+
+              <mdui-text-field
+                id="zip"
+                name="zip"
+                label="Zip Code"
+                placeholder="90210"
+                variant="outlined"
+              ></mdui-text-field>
+            </div>
+          </mdui-card>
+
+          <mdui-card class="form-card">
+            <h2 class="section-title">Shipping Speed</h2>
+            <mdui-select
+              id="shipping_speed"
+              name="shipping"
+              label="Select Shipping Speed"
+              variant="outlined"
+              value="standard"
+            >
+              <mdui-menu-item value="express">Express Shipping (1 day, $15.99)</mdui-menu-item>
+              <mdui-menu-item value="standard">Standard Shipping (5 days, $3.99)</mdui-menu-item>
+              <mdui-menu-item value="slow">Slow Shipping (10 days, $0.99)</mdui-menu-item>
+            </mdui-select>
+          </mdui-card>
+
+          <div class="action-container">
+            <mdui-button
+              variant="filled"
+              onclick="gotoSummaryPage()"
+            >
+              Place Order
+            </mdui-button>
+          </div>
+
+          <div id="loading_progress" hidden>
+            <mdui-linear-progress></mdui-linear-progress>
+            <span class="loading-text">Placing order...</span>
+          </div>
+        </div>
+      </mdui-layout-main>
+    </mdui-layout>
+  </body>
+</html>
